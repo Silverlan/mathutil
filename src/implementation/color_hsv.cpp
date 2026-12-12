@@ -52,6 +52,16 @@ void pragma::math::lerp_hsv(double &h0, double &s0, double &v0, double h1, doubl
 	s0 = lerp(s0, s1, factor);
 	v0 = lerp(v0, v1, factor);
 }
+Vector3 pragma::math::lerp_rgb(const Vector3 &c0, const Vector3 &c1, double f)
+{
+	double h0, s0, v0;
+	rgb_to_hsv(c0, h0, s0, v0);
+
+	double h1, s1, v1;
+	rgb_to_hsv(c1, h1, s1, v1);
+	lerp_hsv(h0, s0, v0, h1, s1, v1, f);
+	return hsv_to_rgb(h0, s0, v0);
+}
 Vector3 pragma::math::hsv_to_rgb(double hDeg, double s, double v)
 {
 	Vector3 r;

@@ -48,6 +48,7 @@ export {
 		DLLMUTIL void rgb_to_hsv(const Vector3 &rgb, double &hDeg, double &s, double &v);
 		DLLMUTIL Vector3 hsv_to_rgb(double hDeg, double s, double v);
 		DLLMUTIL void lerp_hsv(double &h0, double &s0, double &v0, double h1, double s1, double v1, double factor);
+		DLLMUTIL Vector3 lerp_rgb(const Vector3 &c0, const Vector3 &c1, double f);
 	};
 
 	constexpr Color operator/(const Color &col, Float f) { return Color(static_cast<Int16>(static_cast<Float>(col.r) / f), static_cast<Int16>(static_cast<Float>(col.g) / f), static_cast<Int16>(static_cast<Float>(col.b) / f), static_cast<Int16>(static_cast<Float>(col.a) / f)); }
