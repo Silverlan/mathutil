@@ -9,6 +9,7 @@ export import :bounding_volume;
 export import :camera;
 export import :color;
 export import :core;
+export import :easing;
 export import :equation_solver;
 export import :euler_angles;
 export import :float_compressor;
