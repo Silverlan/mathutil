@@ -10,6 +10,7 @@ export namespace uvec::ik {
 	class DLLMUTIL IkConstraint {
 	  public:
 		IkConstraint(IkJoint &joint) : m_joint {joint} {}
+		virtual ~IkConstraint() = default;
 		virtual void Apply(int i) = 0;
 		IkJoint &GetJoint() const { return m_joint; }
 	  public:
