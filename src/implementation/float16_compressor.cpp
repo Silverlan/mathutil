@@ -16,7 +16,7 @@ uint16_t Float16Compressor::compress(float value)
 	v.si ^= sign;
 	sign >>= shiftSign; // logical shift
 	s.si = mulN;
-	s.si = s.f * v.f; // correct subnormals
+	s.si = (v.si < minN) ? static_cast<int32_t>(s.f * v.f) : 0;
 	v.si ^= (s.si ^ v.si) & -(minN > v.si);
 	v.si ^= (infN ^ v.si) & -((infN > v.si) & (v.si > maxN));
 	v.si ^= (nanN ^ v.si) & -((nanN > v.si) & (v.si > infN));
